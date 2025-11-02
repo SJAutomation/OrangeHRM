@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Nonstatic_Suite">
+  <test  name="NonStatic_Test">
+    <classes>
+      <class name="LoginHRM.Login_Validation"/>
+    </classes>
+  </test> 
+</suite> 

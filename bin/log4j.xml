@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn">
+	<Properties>
+		<Property name="basePath">logs</Property>
+	</Properties>
+
+	<Appenders>
+	
+		<RollingFile name="file" fileName="${basePath}/Automation.Log" filePattern="${basePath}/Automation-%d{yyyy-MM-dd}.Log">
+			<PatternLayout>
+				<pattern>[%-5level] %d{dd-MM-yyyy hh:mm:ss.SSS} %c{1} - %msg%n</pattern>
+			</PatternLayout>
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+			</Policies>
+		</RollingFile>
+		
+		
+    <File name="File" fileName="${basePath}/Automation.Log">
+      <PatternLayout>
+        <pattern>%d %p %C{1.} [%t] %m%n</pattern>
+      </PatternLayout>
+    </File>
+ 
+
+		<Console name="Console" target="SYSTEM_OUT">
+			<PatternLayout pattern="[%-5level] %d{dd-MM-yyyy hh:mm:ss.SSS} %c{1} - %msg%n" />
+		</Console>
+	</Appenders>
+	
+	<Loggers>
+		<Logger name="testCases" level="ALL" additivity="false">
+			
+			<AppenderRef ref="File"/>
+		</Logger>
+		<Root level="TRACE" additivity="false">
+			
+			<AppenderRef ref="File"/>
+		</Root>
+	</Loggers>
+</Configuration>
